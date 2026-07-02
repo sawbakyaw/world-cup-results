@@ -29,25 +29,25 @@ const MatchCard = ({ match }) => {
     }, [match.idEvent]);*/
 
     return (
-        <div className="flex flex-col gap-2 items-center justify-center bg-white rounded-t-lg rounded-br-lg w-full">
-            <div className="flex w-full justify-evenly bg-black rounded-t-lg text-white p-2 items-center">
-                <span className="text-sm font-semibold md:text-base">{new Date(match.strTimestamp).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" })}</span>
-                <div className="flex gap-1 items-center bg-gray-900 rounded-full px-2">
-                    <span className="text-sm md:text-base font-semibold text-green-400">Grupo {match.Group}</span>
+        <div className="flex flex-col gap-3 items-center justify-center bg-gradient-to-b from-[#2C2416] to-[#1a1410] rounded-lg border border-[#FF6B35]/30 hover:border-[#FF6B35] transition-all duration-300 w-full overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(255,107,53,0.3)]">
+            <div className="flex w-full justify-between bg-[#1a1410] border-b border-[#FF6B35]/30 text-white p-3 items-center">
+                <span className="text-xs font-semibold md:text-sm">{new Date(match.strTimestamp).toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" })}</span>
+                <div className="flex gap-2 items-center bg-[#FF6B35]/10 rounded-full px-3 py-1">
+                    <span className="text-xs md:text-sm font-semibold text-[#FF6B35]">Grupo {match.Group}</span>
                 </div>
             </div>
-            <div className="flex gap-2 items-center justify-center w-full">
+            <div className="flex gap-3 items-center justify-center w-full px-2 py-3">
                 <div className="flex-1 flex justify-end">
                     <TeamCard teamName={match.HomeTeam} teamScore={match.HomeScore} teamFlag={match.HomeTeam} typeTeam="home" />
                 </div>
-                <p className="text-2xl font-bold">X</p>
+                <p className="text-2xl font-bold text-[#FF6B35]">X</p>
                 <div className="flex-1 flex justify-start">
                     <TeamCard teamName={match.AwayTeam} teamScore={match.AwayScore} teamFlag={match.AwayTeam} typeTeam="away" />
                 </div>
             </div>
-            <div className="flex items-center gap-2  mt-2 mb-2">
-                <FaLocationDot />
-                <span className="text-sm  md:text-base text-gray-800 font-bold">{match.Location}</span>
+            <div className="flex items-center gap-2 pb-3 px-2">
+                <FaLocationDot className="text-[#FF6B35]" />
+                <span className="text-xs md:text-sm text-[#b0b0b0] font-semibold">{match.Location}</span>
             </div>
         </div>
     );
