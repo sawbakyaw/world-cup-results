@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { FaPlay, FaVolumeUp } from 'react-icons/fa';
+import { useLanguage } from '../context/LanguageContext';
 
 export function LiveStreamSection() {
+    const { t } = useLanguage();
     const [isWatching, setIsWatching] = useState(false);
     const [selectedStream, setSelectedStream] = useState(null);
 
@@ -37,8 +39,8 @@ export function LiveStreamSection() {
                         <div className="aspect-video bg-black flex items-center justify-center">
                             <div className="text-center text-white">
                                 <FaPlay className="text-6xl mx-auto mb-4 text-[#FF6B35]" />
-                                <p className="text-xl mb-2">Transmissão ao vivo carregando...</p>
-                                <p className="text-[#b0b0b0]">{selectedStream.viewers} espectadores assistindo</p>
+                                <p className="text-xl mb-2">{t('liveStreaming.loading')}</p>
+                                <p className="text-[#b0b0b0]">{selectedStream.viewers} {t('liveStreaming.watching')}</p>
                             </div>
                         </div>
                     </div>
@@ -66,7 +68,7 @@ export function LiveStreamSection() {
                                     <FaVolumeUp className="text-[#FF6B35]" />
                                     {stream.viewers}
                                 </span>
-                                <span className="group-hover:text-[#FF6B35] transition">Assistir →</span>
+                                <span className="group-hover:text-[#FF6B35] transition">{t('liveStreaming.watch')}</span>
                             </div>
                         </div>
                     ))}
